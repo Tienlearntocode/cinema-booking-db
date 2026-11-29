@@ -8,6 +8,7 @@ node_modules/
 # Build outputs
 dist/
 build/
+*.tsbuildinfo
 
 # Environment variables (Chặn tất cả file .env thật, chỉ giữ lại .env.example)
 .env
