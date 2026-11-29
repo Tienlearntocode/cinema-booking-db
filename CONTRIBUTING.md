@@ -17,7 +17,7 @@ Danh sách việc chi tiết nằm trên bảng Kanban của GitHub Projects (v�
 Nguyên tắc: **mỗi người tự viết truy vấn, procedure, trigger, test và API của mảng mình.** Ai cũng phải giải thích được code mình viết và luồng đặt vé từ đầu đến cuối khi vấn đáp.
 
 File dùng chung có người làm chủ:
-- `app/prisma/schema.prisma`, ERD: **B (Trần Đăng Long)**. Cần thêm hoặc sửa bảng thì nhắn B hoặc mở PR cho B duyệt.
+- `backend/prisma/schema.prisma`, ERD: **B (Trần Đăng Long)**. Cần thêm hoặc sửa bảng thì nhắn B hoặc mở PR cho B duyệt.
 - Phân quyền, role: **C (Bùi Xuân Sang)**.
 - Hạ tầng test (Testcontainers): **D (Đoàn Nguyên Đức)**.
 - `database/queries.sql`, từ điển dữ liệu, báo cáo: **E (Hoàng Đình Quang)** tổng hợp.

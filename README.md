@@ -60,7 +60,7 @@ npm run db:studio                # xem dữ liệu bằng Prisma Studio
 
 ```
 cinema-booking-db/
-├── app/                    # Code NestJS + Prisma
+├── backend/                    # Code NestJS + Prisma
 │   └── prisma/             # schema.prisma và migrations
 ├── database/
 │   ├── init/               # Script chạy khi DB khởi tạo lần đầu (tạo role)
