@@ -1,25 +1,44 @@
--- ==========================================
--- TEST CHO PHAN D: don_hang, thanh_toan, combo, don_hang_combo
--- Kiem tra rang buoc CHECK, UNIQUE, FK
--- ==========================================
+-- =====================================================================
+-- Người viết : D (Đoàn Nguyên Đức)
+-- Mục đích   : Kịch bản SQL kiểm thử thủ công cho mảng D:
+--              don_hang, thanh_toan, combo, don_hang_combo,
+--              fn_tinh_tong_tien_don, sp_thanh_toan và các view doanh thu.
+-- Lưu ý      : Chạy sau khi đã tạo schema (Prisma) và các file trong
+--              database/programmability/D_*.sql.
+--              Các lệnh vi phạm ràng buộc nên chạy trong BEGIN; ... ROLLBACK;
+--              hoặc kiểm chứng tự động qua Vitest + Testcontainers trong tests/.
+-- =====================================================================
 
--- 1. THU CHEN DU LIEU HOP LE (chay tung doan de kiem tra)
--- INSERT INTO combo (...) VALUES (...);
--- INSERT INTO don_hang (...) VALUES (...);
--- INSERT INTO don_hang_combo (...) VALUES (...);
--- INSERT INTO thanh_toan (...) VALUES (...);
+-- 1. KIỂM TRA DỮ LIỆU HỢP LỆ & TÍNH TỔNG TIỀN + THANH TOÁN
+-- Giả sử đã có nguoi_dung (id = 1) và dat_ve (id = 1) kèm vé (gia = 90000):
+-- INSERT INTO combo (ten, gia, ton_kho, dang_ban) VALUES ('Combo Bắp Nước', 65000, 10, TRUE);
+-- INSERT INTO don_hang (nguoi_dung_id, dat_ve_id, so_tien_giam) VALUES (1, 1, 15000);
+-- INSERT INTO don_hang_combo (don_hang_id, combo_id, so_luong, don_gia) VALUES (1, 1, 2, 65000);
+-- SELECT fn_tinh_tong_tien_don(1); -- Kỳ vọng: 90000 + 2*65000 - 15000 = 205000
+-- CALL sp_thanh_toan(1, 'THE', NULL, NULL);
 
--- 2. TEST VI PHAM RANG BUOC CHECK (ky vong bao loi check constraint)
--- Vi du: so luong hoac tong tien <= 0 / am
--- INSERT INTO combo (..., gia) VALUES (..., -10000);
--- INSERT INTO don_hang_combo (..., so_luong) VALUES (..., 0);
+-- 2. TEST VI PHẠM RÀNG BUỘC CHECK (kỳ vọng báo lỗi CHECK constraint)
+-- 2a. combo.gia < 0 (ck_combo_gia)
+-- INSERT INTO combo (ten, gia, ton_kho) VALUES ('Combo Lỗi Giá', -10000, 5);
+-- 2b. combo.ton_kho < 0 (ck_combo_ton_kho)
+-- INSERT INTO combo (ten, gia, ton_kho) VALUES ('Combo Âm Kho', 50000, -1);
+-- 2c. don_hang_combo.so_luong <= 0 (ck_dhc_so_luong)
+-- INSERT INTO don_hang_combo (don_hang_id, combo_id, so_luong, don_gia) VALUES (1, 1, 0, 65000);
+-- 2d. thanh_toan.so_tien <= 0 (ck_thanh_toan_so_tien)
+-- INSERT INTO thanh_toan (don_hang_id, so_tien, phuong_thuc, trang_thai) VALUES (1, 0, 'TIEN_MAT', 'THANH_CONG');
 
--- 3. TEST VI PHAM RANG BUOC UNIQUE (ky vong bao loi unique constraint)
--- Vi du: chen lap lai gia tri duy nhat (ma don, ma giao dich...)
--- INSERT INTO don_hang (..., ma_don) VALUES (..., 'DH001');
--- INSERT INTO don_hang (..., ma_don) VALUES (..., 'DH001');
+-- 3. TEST VI PHẠM RÀNG BUỘC UNIQUE (kỳ vọng báo lỗi 23505)
+-- 3a. Một dat_ve chỉ có tối đa 1 don_hang (UNIQUE dat_ve_id)
+-- INSERT INTO don_hang (nguoi_dung_id, dat_ve_id) VALUES (1, 1);
+-- INSERT INTO don_hang (nguoi_dung_id, dat_ve_id) VALUES (1, 1);
+-- 3b. Một combo không lặp lại 2 dòng trong cùng 1 đơn (PK ghép don_hang_id, combo_id)
+-- INSERT INTO don_hang_combo (don_hang_id, combo_id, so_luong, don_gia) VALUES (1, 1, 1, 65000);
+-- INSERT INTO don_hang_combo (don_hang_id, combo_id, so_luong, don_gia) VALUES (1, 1, 2, 65000);
 
--- 4. TEST VI PHAM RANG BUOC FK (ky vong bao loi foreign key constraint)
--- Vi du: don_hang_combo tro toi combo_id hoac don_hang_id khong ton tai
--- INSERT INTO don_hang_combo (don_hang_id, combo_id, so_luong) VALUES (999999, 999999, 1);
--- INSERT INTO thanh_toan (don_hang_id, so_tien) VALUES (999999, 50000);
+-- 4. TEST VI PHẠM RÀNG BUỘC FK (kỳ vọng báo lỗi 23503)
+-- 4a. don_hang trỏ tới dat_ve_id không tồn tại
+-- INSERT INTO don_hang (nguoi_dung_id, dat_ve_id) VALUES (1, 999999);
+-- 4b. don_hang_combo trỏ tới combo_id không tồn tại
+-- INSERT INTO don_hang_combo (don_hang_id, combo_id, so_luong, don_gia) VALUES (1, 999999, 1, 50000);
+-- 4c. thanh_toan trỏ tới don_hang_id không tồn tại
+-- INSERT INTO thanh_toan (don_hang_id, so_tien, phuong_thuc, trang_thai) VALUES (999999, 50000, 'TIEN_MAT', 'THANH_CONG');
