@@ -5,16 +5,10 @@ import { ComboModule } from './combo/combo.module.js';
 import { DoanhThuModule } from './doanh-thu/doanh-thu.module.js';
 import { DonHangModule } from './don-hang/don-hang.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
-import { ThanhToanModule } from './thanh-toan/thanh-toan.module.js';
+import { EModule } from './e/e.module.js';
 
-@Module({
-  imports: [
-    PrismaModule,
-    ComboModule,
-    DonHangModule,
-    ThanhToanModule,
-    DoanhThuModule,
-  ],
+@Module({ 
+  imports: [PrismaModule, EModule],
   controllers: [AppController],
   providers: [AppService],
 })
