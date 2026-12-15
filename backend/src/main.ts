@@ -13,6 +13,14 @@ async function bootstrap() {
     }),
   );
 
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+      transform: true,
+    }),
+  );
+
   const config = new DocumentBuilder()
     .setTitle('Cinema Booking API')
     .setDescription('Đồ án CSDL - Hệ thống đặt vé xem phim')
