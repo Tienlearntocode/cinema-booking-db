@@ -69,8 +69,7 @@ cinema-booking-db/
 │   ├── queries/            # Truy vấn nghiệp vụ của từng người
 │   ├── security/           # GRANT/REVOKE, view bảo mật
 │   ├── performance/        # Kết quả EXPLAIN ANALYZE trước và sau
-│   ├── backup/             # Script pg_dump và pg_restore
-│   └── queries.sql         # Tổng hợp >= 20 truy vấn của cả nhóm
+│   └── backup/             # Script pg_dump và pg_restore
 ├── tests/                  # Testcontainers và script k6
 ├── docs/                   # ERD, báo cáo, slide
 ├── docker-compose.yml

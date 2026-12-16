@@ -20,7 +20,7 @@ Function `fn_tinh_giam_khuyen_mai` kiểm tra tồn tại, thời hạn, số l�
 Các endpoint quản lý mã, kiểm tra giảm giá, đánh giá phim, xem thẻ thành viên và cộng điểm đã được triển khai bằng NestJS và Prisma.
 
 ## Phần VI - Truy vấn nghiệp vụ
-Tổng hợp truy vấn trong `database/queries.sql` gồm ghế trống, suất chiếu, doanh thu, xếp hạng, phép chia, truy vấn tương quan và truy vấn OUTER JOIN.
+Các truy vấn nghiệp vụ được lưu riêng theo từng mảng trong `database/queries/`; truy vấn của mảng khuyến mãi, thành viên và đánh giá nằm trong `database/queries/E_queries.sql`.
 
 ## Phần VII - Kiểm thử
 Kiểm thử tập trung vào ràng buộc 1-5, tính hợp lệ mã, mã hết hạn, mã hết lượt, giới hạn đánh giá và nâng hạng thẻ.
