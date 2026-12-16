@@ -56,7 +56,7 @@ Quy ước: mỗi người tự viết truy vấn, procedure, trigger và API ch
 - [ ] [E] Function kiểm tra mã khuyến mãi và tính số tiền giảm
 - [ ] [E] Stored procedure cộng điểm tích lũy và tự nâng hạng thẻ sau khi đơn hoàn tất
 - [ ] [E] Truy vấn con tương quan (phim có điểm cao hơn trung bình thể loại) và phép chia (khách đã xem mọi phim thể loại "Hành động")
-- [ ] [E] Tổng hợp `database/queries.sql` (>= 20 câu của cả nhóm, có chú thích câu hỏi nghiệp vụ)
+- [ ] [E] Hoàn thiện truy vấn nghiệp vụ mảng khuyến mãi, thành viên, đánh giá trong `database/queries/E_queries.sql`
 - [ ] [E] Tổng hợp từ điển dữ liệu (mọi cột của mọi bảng)
 - [ ] [E] Biên tập báo cáo PDF (30-50 trang) và slide bảo vệ
 

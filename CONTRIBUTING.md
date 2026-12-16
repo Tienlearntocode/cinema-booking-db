@@ -20,7 +20,7 @@ File dùng chung có người làm chủ:
 - `backend/prisma/schema.prisma`, ERD: **B (Trần Đăng Long)**. Cần thêm hoặc sửa bảng thì nhắn B hoặc mở PR cho B duyệt.
 - Phân quyền, role: **C (Bùi Xuân Sang)**.
 - Hạ tầng test (Testcontainers): **D (Đoàn Nguyên Đức)**.
-- `database/queries.sql`, từ điển dữ liệu, báo cáo: **E (Hoàng Đình Quang)** tổng hợp.
+- Truy vấn nghiệp vụ theo từng mảng trong `database/queries/`; từ điển dữ liệu, báo cáo: **E (Hoàng Đình Quang)**.
 
 ## 2. Làm việc với Git
 
@@ -79,7 +79,7 @@ Thêm **tiền tố chữ cái của người viết** vào tên file để trá
 | API NestJS | `app/src/<module>/` | `app/src/dat-ve/dat-ve.service.ts` |
 | ERD, báo cáo, slide | `docs/` | `ERD.md`, `ERD.drawio` |
 
-Mỗi người chỉ sửa file có tiền tố của mình. `database/queries.sql` do E gộp từ các file trong `database/queries/`, không ai sửa tay trực tiếp.
+Mỗi người chỉ sửa file truy vấn có tiền tố của mình trong `database/queries/`; không cần gộp các truy vấn thành một file chung.
 
 ## 4. Quy ước code
 
