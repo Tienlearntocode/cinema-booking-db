@@ -6,9 +6,9 @@ import { DoanhThuModule } from './doanh-thu/doanh-thu.module.js';
 import { DonHangModule } from './don-hang/don-hang.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { EModule } from './e/e.module.js';
-
-@Module({ 
-  imports: [PrismaModule, EModule],
+import { DatVeModule } from './dat-ve/dat-ve.module.js';
+@Module({
+  imports: [PrismaModule, EModule, DatVeModule],
   controllers: [AppController],
   providers: [AppService],
 })
