@@ -1,5 +1,12 @@
 #!/bin/bash
+# =============================================================================
+# Khoi tao cac role CSDL cho he thong dat ve xem phim (chay khi DB khoi tao lan dau)
+# Tac gia: C - Bui Xuan Sang
+# Luu y: Quyen chi tiet tung bang va view bao mat duoc ap dung sau migration
+#        bang file database/security/C_roles_grants.sql
+# =============================================================================
 set -e
+
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<-EOSQL
 REVOKE ALL ON SCHEMA public FROM PUBLIC;
 

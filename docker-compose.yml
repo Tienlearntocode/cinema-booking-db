@@ -10,6 +10,7 @@ services:
       ROLE_ADMIN_PASSWORD: ${ROLE_ADMIN_PASSWORD}
       ROLE_STAFF_PASSWORD: ${ROLE_STAFF_PASSWORD}
       ROLE_CUSTOMER_PASSWORD: ${ROLE_CUSTOMER_PASSWORD}
+      ROLE_APP_PASSWORD: ${ROLE_APP_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
@@ -31,6 +32,8 @@ services:
     environment:
       DATABASE_URL: postgresql://role_app:${ROLE_APP_PASSWORD}@db:5432/${POSTGRES_DB}
       MIGRATION_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      JWT_SECRET: ${JWT_SECRET:-cinema_booking_jwt_secret_dev_change_in_prod_32chars}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
       PORT: 3000
     ports:
       - "3000:3000"
